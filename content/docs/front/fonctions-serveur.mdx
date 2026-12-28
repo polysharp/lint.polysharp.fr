@@ -1,0 +1,38 @@
+---
+title: Fonctions serveur
+description: Middleware, validation, traitement, toujours dans cet ordre.
+icon: Server
+---
+
+Toujours dans le même ordre : middleware, validation, traitement. Les droits se vérifient dans un middleware, jamais dans le traitement.
+
+```ts
+import { authMiddleware } from "#/features/common/middlewares";
+import { createServerFn } from "@tanstack/react-start";
+import { createItem } from "../item.server";
+import { createItemSchema } from "../schemas";
+
+export const createItemFn = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator(createItemSchema)
+  .handler(({ data, context }) => {
+    return createItem(context.user.id, data);
+  });
+```
+
+Une lecture exporte ses options de requête. La fonction serveur reste privée au fichier.
+
+```ts
+const getItemsFn = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .handler(({ context }) => {
+    return getItems(context.user.id);
+  });
+
+export const itemsQueryOptions = () => {
+  return queryOptions({
+    queryKey: ["items"],
+    queryFn: () => getItemsFn(),
+  });
+};
+```

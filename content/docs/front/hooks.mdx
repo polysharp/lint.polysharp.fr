@@ -1,0 +1,57 @@
+---
+title: Hooks
+description: Les hooks de lecture et les hooks d'action.
+icon: Webhook
+---
+
+Un composant n'appelle jamais `useMutation` directement. Le hook d'action lance la requête, affiche la notification et rafraîchit les données avec `invalidateQueries`. La page n'a pas à y penser.
+
+```ts
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { createItemFn, itemsQueryOptions } from "../functions";
+import type { CreateItemInput, Item } from "../schemas";
+
+export function useCreateItem(options?: {
+  onSuccess?: (item: Item) => void;
+  onError?: (error: Error) => void;
+}) {
+  const queryClient = useQueryClient();
+
+  const itemMutation = useMutation({
+    mutationFn: createItemFn,
+    onSuccess: async (item) => {
+      await queryClient.invalidateQueries(itemsQueryOptions());
+      options?.onSuccess?.(item);
+    },
+    onError: (error: Error) => {
+      options?.onError?.(error);
+    },
+  });
+
+  function createItem(data: CreateItemInput) {
+    toast.promise(itemMutation.mutateAsync({ data }), {
+      loading: "Enregistrement…",
+      success: (item) => `${item.name} a été ajouté`,
+      error: (error: Error) => error.message,
+    });
+  }
+
+  return {
+    createItem,
+    isCreateItemPending: itemMutation.isPending,
+  };
+}
+```
+
+Le hook de lecture donne un nom clair à la donnée :
+
+```ts
+export function useItems() {
+  const itemsQuery = useSuspenseQuery(itemsQueryOptions());
+
+  return {
+    items: itemsQuery.data,
+  };
+}
+```

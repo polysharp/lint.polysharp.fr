@@ -1,0 +1,37 @@
+---
+import { Docs } from "#/components/docs";
+import Layout from "#/layouts/layout.astro";
+import { APP_NAME } from "#/lib/shared";
+import { source } from "#/lib/source";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+export const getStaticPaths = (() => {
+  return source.getPages().map((page) => ({
+    params: { slug: page.slugs.join("/") || undefined },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const { body: Content, toc } = await page.data.load();
+const tree = await source.serializePageTree(source.getPageTree());
+const title = page.url === "/" ? APP_NAME : `${page.data.title} | ${APP_NAME}`;
+---
+
+<Layout title={title} description={page.data.description}>
+  <Docs
+    client:load
+    transition:persist="docs"
+    pathname={Astro.url.pathname}
+    params={Astro.params}
+    tree={tree}
+    title={page.data.title}
+    description={page.data.description}
+    toc={toc}
+    markdownUrl={page.url === "/" ? "/llms-full.txt" : `${page.url}.md`}
+  >
+    <Content />
+  </Docs>
+</Layout>

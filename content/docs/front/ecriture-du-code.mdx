@@ -1,0 +1,131 @@
+---
+title: Écriture du code
+description: Format, imports, fonctions, types, textes et dates.
+icon: Code
+---
+
+## Format
+
+Prettier avec ses réglages par défaut, et `prettier-plugin-tailwindcss` pour trier les classes.
+
+```json
+{
+  "plugins": ["prettier-plugin-tailwindcss"]
+}
+```
+
+## Imports
+
+- `#/` pour sortir de la fonctionnalité, chemin relatif à l'intérieur.
+- `import type` quand on n'importe que des types.
+
+`#/` désigne toujours le projet et `@` toujours un paquet, donc les deux ne se confondent pas.
+
+```ts
+import { idFieldSchema } from "#/features/common/schemas";
+import { useMutation } from "@tanstack/react-query";
+import { createItemFn } from "../functions";
+import type { Item } from "../schemas";
+```
+
+L'alias se déclare dans `package.json` et dans `tsconfig.json` :
+
+```json
+{
+  "imports": {
+    "#/*": "./src/*"
+  }
+}
+```
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "#/*": ["./src/*"]
+    }
+  }
+}
+```
+
+## Exports
+
+Les exports sont toujours nommés. Les écrans Expo Router sont la seule exception, car il exige un `export default`.
+
+## Fonctions
+
+`function` plutôt qu'une constante fléchée, y compris à l'intérieur d'un composant. Les fonctions fléchées servent aux callbacks.
+
+```ts
+// Yes
+function handleOpenChange(open: boolean) {
+  setOpen(open);
+}
+
+// No
+const handleOpenChange = (open: boolean) => {
+  setOpen(open);
+};
+```
+
+## Conditions et retours
+
+- Accolades partout, même pour une seule ligne.
+- Sortie anticipée plutôt que des `if` imbriqués.
+- Une ligne vide avant le `return` et entre les étapes d'une fonction.
+
+```ts
+// Yes
+export function getItemLabel(item?: Item) {
+  if (!item) {
+    return "Unknown";
+  }
+
+  const name = item.name.trim();
+
+  return `Item ${name}`;
+}
+
+// No
+export function getItemLabel(item?: Item) {
+  if (item) {
+    const name = item.name.trim();
+    return `Item ${name}`;
+  } else return "Unknown";
+}
+```
+
+## Types
+
+- Les types viennent des schémas Zod avec `z.infer`.
+- `interface` pour les props, `type` pour le reste.
+- Les paramètres sont déstructurés dans la signature, ou en première ligne.
+
+## Valeurs fixes
+
+Un statut ou un type est un `z.enum`. Ses libellés vont dans un `Record`, qui oblige à n'en oublier aucun.
+
+```ts
+export const itemStatusSchema = z.enum(["available", "rented"]);
+export type ItemStatus = z.infer<typeof itemStatusSchema>;
+
+export const ITEM_STATUS_LABELS: Record<ItemStatus, string> = {
+  available: "Disponible",
+  rented: "Sorti",
+};
+```
+
+## Commentaires
+
+- En anglais.
+- Un JSDoc court sur les props et sur les fonctions qui ne se lisent pas seules.
+- `//TODO:` pour ce qui reste à faire.
+- Pas de code commenté : Git garde l'historique.
+
+## Textes de l'interface
+
+Dans un projet en une seule langue, les textes sont écrits directement dans les composants. Un projet en plusieurs langues utilise Paraglide.
+
+## Dates
+
+Les fonctions de `date-fns` sont réexportées par `#/lib/date`, et importées seulement depuis ce fichier.

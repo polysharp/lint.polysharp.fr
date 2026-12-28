@@ -1,0 +1,25 @@
+{
+  "title": "Front",
+  "description": "TanStack Start, React et Expo",
+  "icon": "AppWindow",
+  "root": true,
+  "pages": [
+    "---[Rocket]Commencer---",
+    "index",
+    "---[Layers]Bases---",
+    "fichiers-et-dossiers",
+    "nommage",
+    "ecriture-du-code",
+    "---[Database]Données---",
+    "schemas",
+    "fonctions-serveur",
+    "hooks",
+    "---[LayoutDashboard]Interface---",
+    "composants",
+    "formulaires",
+    "routes",
+    "---[Package]Projet---",
+    "tests",
+    "commits"
+  ]
+}

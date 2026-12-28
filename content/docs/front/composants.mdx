@@ -1,0 +1,52 @@
+---
+title: Composants
+description: Des composants qui reçoivent leurs données et préviennent quand ils ont fini.
+icon: Component
+---
+
+Un composant reçoit ses données et prévient quand il a fini. Il ne sait pas dans quelle page il se trouve.
+
+```tsx
+interface RemoveItemDialogProps extends AlertDialogWithCallback<Item> {
+  /** Item to remove */
+  item: Item;
+}
+
+export function RemoveItemDialog({
+  item,
+  trigger,
+  onSuccess,
+  onError,
+}: RemoveItemDialogProps) {
+  const [open, setOpen] = useState(false);
+
+  const { removeItem, isRemoveItemPending } = useRemoveItem({
+    onSuccess: (data) => {
+      setOpen(false);
+      onSuccess?.(data);
+    },
+    onError,
+  });
+
+  function handleOpenChange(open: boolean) {
+    if (isRemoveItemPending) {
+      return;
+    }
+
+    setOpen(open);
+  }
+
+  return (
+    <AlertDialog open={open} onOpenChange={handleOpenChange}>
+      {/* … */}
+    </AlertDialog>
+  );
+}
+```
+
+- Chaque action a son composant : `CreateItemDialog`, `RemoveItemDialog`, `ItemEnabledSwitch`.
+- Une fenêtre accepte `trigger`, `onSuccess` et `onError`, et ne se ferme pas pendant l'envoi.
+- Un tableau passe par `DataTable`. Il reçoit ses boutons par `actionSlot` et son état vide par `emptySlot`.
+- Un petit composant utilisé une seule fois reste dans le même fichier, avec ses props typées en ligne.
+- Le rendu conditionnel s'écrit avec `&&`, jamais avec `: null`.
+- Un bouton sans texte a un `aria-label` ou un texte `sr-only`.

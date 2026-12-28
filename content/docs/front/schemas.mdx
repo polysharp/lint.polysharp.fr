@@ -1,0 +1,21 @@
+---
+title: Schémas
+description: Les schémas Zod et leurs types, dans un fichier par fonctionnalité.
+icon: Shapes
+---
+
+Un `schemas.ts` par fonctionnalité, avec les schémas et leurs types côte à côte. Les champs courants viennent de `features/common/schemas`.
+
+```ts
+import z from "zod";
+import { idFieldSchema, shortStringFieldSchema } from "../common/schemas";
+
+export const itemSchema = z.object({
+  id: idFieldSchema,
+  name: shortStringFieldSchema,
+});
+export type Item = z.infer<typeof itemSchema>;
+
+export const createItemSchema = itemSchema.omit({ id: true });
+export type CreateItemInput = z.infer<typeof createItemSchema>;
+```

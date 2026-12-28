@@ -1,0 +1,69 @@
+---
+title: Fichiers et dossiers
+description: Où ranger le code et comment nommer les fichiers.
+icon: FolderTree
+---
+
+## Ranger par fonctionnalité
+
+Le code est rangé par fonctionnalité, pas par type de fichier.
+
+```text
+src/
+  components/
+    ui/                  # shadcn uniquement
+  constants/
+  features/
+    common/              # partagé entre fonctionnalités
+    item/
+      components/
+        create-item-dialog.tsx
+        items-table.tsx
+        index.ts
+      functions/
+        create-item.ts
+        get-items.ts
+        index.ts
+      hooks/
+        use-create-item.ts
+        use-items.ts
+        index.ts
+      constants.ts
+      schemas.ts
+      utils.ts
+  hooks/
+  lib/
+  routes/
+```
+
+- Un fichier contient une seule fonction serveur, un seul hook ou un seul composant exporté.
+- Les dossiers `components`, `functions` et `hooks` ont chacun un `index.ts` qui réexporte tout.
+- Les fonctions pures d'une fonctionnalité vont dans `utils.ts`.
+- Ce qui sert à plusieurs fonctionnalités va dans `features/common`, ou dans les dossiers à la racine de `src`.
+- `components/ui` est réservé à shadcn.
+- L'application mobile suit la même organisation que le web.
+
+## Nommer les fichiers
+
+Les noms de fichiers sont en kebab-case, sans suffixe : le dossier dit déjà ce que contient le fichier.
+
+```text
+functions/create-item.ts             # oui
+functions/create-item.functions.ts   # non
+```
+
+Seule exception, `.server.ts` pour le code réservé au serveur. TanStack Start interdit d'importer ces fichiers dans le navigateur, donc ce suffixe protège vraiment quelque chose.
+
+## Monorepo
+
+Quand le web et le mobile partagent du code, le projet devient un monorepo Turborepo.
+
+| Paquet               | Contenu                           |
+| -------------------- | --------------------------------- |
+| `apps/web`           | Application TanStack Start et API |
+| `apps/mobile`        | Application Expo                  |
+| `packages/contracts` | Schémas Zod et types partagés     |
+| `packages/core`      | Règles métier                     |
+| `packages/db`        | Schéma et migrations Drizzle      |
+
+Le `schemas.ts` d'une fonctionnalité ne contient alors que ce qui est propre à l'application.

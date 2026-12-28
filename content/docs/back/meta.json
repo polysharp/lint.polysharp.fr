@@ -1,0 +1,7 @@
+{
+  "title": "Back",
+  "description": "NestJS",
+  "icon": "Server",
+  "root": true,
+  "pages": ["---[Rocket]Commencer---", "index", "..."]
+}

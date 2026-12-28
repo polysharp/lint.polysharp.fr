@@ -1,0 +1,16 @@
+---
+import Layout from "#/layouts/layout.astro";
+import { APP_NAME } from "#/lib/shared";
+---
+
+<Layout title={`Page introuvable | ${APP_NAME}`}>
+  <main class="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
+    <h1 class="text-[1.75em] font-semibold">Page introuvable</h1>
+    <a
+      href="/"
+      class="border px-4 py-2 font-mono text-xs uppercase transition-colors hover:bg-fd-accent"
+    >
+      Retour à l'accueil
+    </a>
+  </main>
+</Layout>

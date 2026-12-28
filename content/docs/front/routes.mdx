@@ -1,0 +1,37 @@
+---
+title: Routes
+description: Des routes minces, qui chargent les données et assemblent les composants.
+icon: Route
+---
+
+Une route reste mince : elle charge les données et assemble les composants.
+
+```tsx
+export const Route = createFileRoute("/(main)/items")({
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(itemsQueryOptions()),
+      context.queryClient.ensureQueryData(categoriesQueryOptions()),
+    ]);
+  },
+  component: RouteComponent,
+});
+
+function RouteComponent() {
+  const { items } = useItems();
+  const { categories } = useCategories();
+
+  return (
+    <ItemsTable
+      items={items}
+      emptySlot={() => <CreateItemDialog categories={categories} />}
+      actionSlot={(item) => <RemoveItemDialog item={item} />}
+    />
+  );
+}
+```
+
+- Le `loader` précharge avec `ensureQueryData`, en parallèle.
+- La page lit ensuite les données par les hooks.
+- Le composant de la page s'appelle `RouteComponent`.
+- La connexion et les droits se vérifient dans le `beforeLoad` d'un `route.tsx` de groupe, comme `(main)` ou `(auth)`.

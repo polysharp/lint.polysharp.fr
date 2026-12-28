@@ -1,0 +1,34 @@
+---
+title: Nommage
+description: Comment nommer les fonctions, les hooks, les schémas et les props.
+icon: Tag
+---
+
+Un nom dit l'action, puis l'objet, dans le même ordre partout.
+
+| Élément                  | Règle                            | Exemple                  |
+| ------------------------ | -------------------------------- | ------------------------ |
+| Fonction serveur         | verbe + objet + `Fn`             | `createItemFn`           |
+| Options de requête       | objet + `QueryOptions`           | `itemsQueryOptions`      |
+| Hook de lecture          | `use` + objet                    | `useItems`               |
+| Hook d'action            | `use` + verbe + objet            | `useCreateItem`          |
+| État d'une action        | `is` + verbe + objet + `Pending` | `isCreateItemPending`    |
+| Schéma Zod               | objet + `Schema`                 | `createItemSchema`       |
+| Schéma d'un champ        | objet + `FieldSchema`            | `idFieldSchema`          |
+| Données d'un formulaire  | verbe + objet + `Input`          | `CreateItemInput`        |
+| Props                    | composant + `Props`              | `ItemsTableProps`        |
+| Gestionnaire d'événement | `handle` + événement             | `handleOpenChange`       |
+| Constante de module      | majuscules                       | `DATE_FORMAT`            |
+| Booléen                  | `is` ou `has`                    | `isInvalid`, `hasCopied` |
+
+## Verbes
+
+| Verbe     | Usage                                           |
+| --------- | ----------------------------------------------- |
+| `get`     | Lire                                            |
+| `create`  | Créer                                           |
+| `update`  | Remplacer                                       |
+| `patch`   | Modifier quelques champs                        |
+| `upsert`  | Créer ou modifier avec le même formulaire       |
+| `remove`  | Supprimer de façon réversible, avec `deletedAt` |
+| `restore` | Annuler une suppression                         |

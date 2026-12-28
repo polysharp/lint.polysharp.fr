@@ -1,0 +1,43 @@
+---
+title: Formulaires
+description: Les formulaires avec useAppForm et ses champs réutilisables.
+icon: TextCursorInput
+---
+
+Les formulaires utilisent `useAppForm` et ses champs réutilisables. Le label, l'erreur et l'accessibilité sont écrits une seule fois, dans le champ.
+
+```tsx
+export function CreateItemForm() {
+  const { createItem, isCreateItemPending } = useCreateItem();
+
+  const form = useAppForm({
+    defaultValues: {
+      name: "",
+    },
+    validators: {
+      onSubmit: createItemSchema,
+    },
+    onSubmit: ({ value }) => createItem(value),
+  });
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.handleSubmit();
+      }}
+    >
+      <form.AppField name="name">
+        {(field) => <field.TextField label="Nom" />}
+      </form.AppField>
+      <form.AppForm>
+        <form.SubmitButton isPending={isCreateItemPending}>
+          Ajouter
+        </form.SubmitButton>
+      </form.AppForm>
+    </form>
+  );
+}
+```
+
+Un nouveau type de champ s'ajoute à `useAppForm`, pas dans le formulaire qui en a besoin.
