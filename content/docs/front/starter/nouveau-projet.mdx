@@ -1,0 +1,59 @@
+---
+title: Nouveau projet
+description: Copier le starter, l'adapter et le lancer pour la première fois.
+icon: FolderPlus
+---
+
+Il faut Node 22.12 ou plus récent, Bun et Docker.
+
+## Copier et adapter
+
+Le code est sur GitHub : [polysharp/starter-kit-monorepo](https://github.com/polysharp/starter-kit-monorepo). Il se clone sous le nom du projet, puis repart avec un historique Git vide :
+
+```bash
+git clone https://github.com/polysharp/starter-kit-monorepo.git mon-projet
+cd mon-projet
+rm -rf .git
+git init
+```
+
+Docker se sert du nom du dossier pour créer une base à part.
+
+Il reste à adapter le projet :
+
+1. Changer `name` dans le `package.json` à la racine.
+2. Changer le nom et l'identifiant de l'application dans `packages/contracts/app.json`.
+3. Changer le menu dans `apps/web/src/config.ts`.
+4. Changer les couleurs, la police et les arrondis dans `packages/ui/src/theme.css`. Pour le mobile, c'est `apps/mobile/src/lib/theme.ts`.
+
+Les paquets s'appellent `@repo/…` dans tous les projets, donc il n'y a aucun import à renommer.
+
+## Installer
+
+```bash
+cp .env.example .env
+bun install
+bun run db:up
+bun run db:migrate
+bun dev
+```
+
+Le site s'ouvre sur `http://localhost:3000`. Le premier compte se crée sur la page d'inscription.
+
+## Supprimer les exemples
+
+- `apps/web/src/features/example`
+- `apps/web/src/routes/(main)/components.tsx`
+- leur lien dans `apps/web/src/config.ts`
+- le bouton de la page d'accueil
+
+## Supprimer le mobile
+
+1. Supprimer ces dossiers et fichiers :
+   - `apps/mobile`
+   - `apps/web/src/routes/api/v1`
+   - `apps/web/src/lib/http.server.ts`
+   - `packages/contracts/src/api.ts`, avec sa ligne dans `packages/contracts/src/index.ts`
+2. Retirer le plugin `bearer()` de `apps/web/src/features/auth/auth.server.ts`.
+3. Retirer le script `mobile` du `package.json` à la racine.
+4. Lancer `bun install`.

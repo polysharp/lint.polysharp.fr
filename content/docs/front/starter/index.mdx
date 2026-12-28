@@ -1,0 +1,40 @@
+---
+title: Présentation
+description: Le point de départ des MVP Polysharp, à copier au début de chaque projet.
+icon: PackageOpen
+---
+
+Le starter est un projet complet, à copier puis à adapter. Il suit les règles de ce guide et contient ce que chaque MVP demande au départ :
+
+- une application web avec inscription, connexion et menu
+- une base Postgres et ses migrations
+- les composants d'interface : formulaires, tableaux, fenêtres et mise en page
+- une application mobile Expo, facultative
+
+<Cards>
+  <Card
+    title="Code sur GitHub"
+    href="https://github.com/polysharp/starter-kit-monorepo"
+  >
+    polysharp/starter-kit-monorepo
+  </Card>
+  <Card title="Nouveau projet" href="/front/starter/nouveau-projet">
+    Copier le starter et le lancer.
+  </Card>
+</Cards>
+
+![La page d'accueil du starter, avec le menu à gauche](/starter/accueil.png)
+
+## Contenu
+
+| Dossier              | Rôle                                               |
+| -------------------- | -------------------------------------------------- |
+| `apps/web`           | TanStack Start : les pages et l'API `/api/v1`      |
+| `apps/mobile`        | Expo : l'application mobile, facultative           |
+| `packages/ui`        | Composants d'interface du web, sans logique métier |
+| `packages/contracts` | Nom de l'application, schémas Zod, types partagés  |
+| `packages/db`        | Base de données : Postgres et Drizzle              |
+
+## Pour une IA
+
+Le starter contient un `AGENTS.md`. Il dit à une IA où mettre le code, quelles règles suivre et quoi vérifier avant de rendre son travail. Il est copié avec le reste, donc chaque nouveau projet l'a dès le départ.

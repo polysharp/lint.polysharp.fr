@@ -14,8 +14,9 @@ export function CreateItemForm() {
     defaultValues: {
       name: "",
     },
+    validationLogic: revalidateLogic(),
     validators: {
-      onSubmit: createItemSchema,
+      onDynamic: createItemSchema,
     },
     onSubmit: ({ value }) => createItem(value),
   });
@@ -39,5 +40,7 @@ export function CreateItemForm() {
   );
 }
 ```
+
+Avec `revalidateLogic()` et `onDynamic`, le formulaire est vérifié à l'envoi, puis à chaque modification : une erreur disparaît dès qu'elle est corrigée.
 
 Un nouveau type de champ s'ajoute à `useAppForm`, pas dans le formulaire qui en a besoin.

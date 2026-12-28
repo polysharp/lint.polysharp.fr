@@ -1,0 +1,51 @@
+---
+title: Commandes
+description: Les commandes du quotidien, à lancer à la racine du projet.
+icon: Terminal
+---
+
+## Développer
+
+| Commande         | Rôle                         |
+| ---------------- | ---------------------------- |
+| `bun run db:up`  | Démarre Postgres dans Docker |
+| `bun dev`        | Lance le web et l'API        |
+| `bun run mobile` | Lance l'application Expo     |
+
+`bun run mobile` se lance dans un second terminal. Le téléphone doit être sur le même Wi-Fi que l'ordinateur.
+
+## Vérifier
+
+| Commande                         | Rôle                                        |
+| -------------------------------- | ------------------------------------------- |
+| `bun run typecheck`              | Vérifie les types                           |
+| `bun run format`                 | Met tout le code en forme                   |
+| `bun run build`, `bun run start` | Compile le web, puis le lance en production |
+
+## Base de données
+
+| Commande              | Rôle                                             |
+| --------------------- | ------------------------------------------------ |
+| `bun run db:generate` | Écrit la migration après un changement du schéma |
+| `bun run db:migrate`  | Applique les migrations                          |
+| `bun run db:studio`   | Ouvre les données dans le navigateur             |
+| `bun run db:down`     | Arrête Postgres et garde les données             |
+
+Le SQL d'une migration se relit avant de l'appliquer. Une migration déjà appliquée ne se modifie plus.
+
+## Ajouter un composant shadcn
+
+```bash
+cd packages/ui
+bunx shadcn add <nom>
+```
+
+## Lancer deux projets en même temps
+
+Changer le port de Postgres dans le `.env` de l'un des deux, sur les deux lignes où il apparaît.
+
+Si le port 3000 est occupé, Vite en prend un autre. L'application mobile a alors besoin de l'adresse du web, avec l'adresse IP de l'ordinateur :
+
+```bash
+EXPO_PUBLIC_SERVER_URL=http://192.168.1.20:3001 bun run mobile
+```

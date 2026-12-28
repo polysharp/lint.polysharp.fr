@@ -1,0 +1,49 @@
+---
+title: Organisation
+description: Où mettre le code dans le starter, et comment les paquets se parlent.
+icon: Network
+---
+
+## Où mettre le code
+
+| Besoin                                      | Emplacement                                       |
+| ------------------------------------------- | ------------------------------------------------- |
+| Une fonctionnalité                          | `apps/<app>/src/features/<nom>`                   |
+| Une page connectée                          | `apps/web/src/routes/(main)`                      |
+| Une page de connexion                       | `apps/web/src/routes/(auth)`                      |
+| Une route pour le mobile                    | `apps/web/src/routes/api/v1`                      |
+| Un lien du menu                             | `apps/web/src/config.ts`                          |
+| Un composant shadcn                         | `packages/ui/src/components`                      |
+| Un composant réutilisable, sans métier      | `packages/ui/src`                                 |
+| Un nouveau type de champ                    | `packages/ui/src/form`, déclaré dans `useAppForm` |
+| Un schéma ou un type partagé avec le mobile | `packages/contracts/src`                          |
+| Une table                                   | `packages/db/src/schema.ts`                       |
+
+L'intérieur d'une fonctionnalité suit la page [Fichiers et dossiers](/front/fichiers-et-dossiers).
+
+## Importer l'interface
+
+| Import                      | Contenu                                        |
+| --------------------------- | ---------------------------------------------- |
+| `@repo/ui/components/<nom>` | Les composants shadcn                          |
+| `@repo/ui/form`             | `useAppForm` et ses champs                     |
+| `@repo/ui/data-table`       | `DataTable`                                    |
+| `@repo/ui/layout`           | Menu, en-tête de page, état vide et pagination |
+| `@repo/ui/auth`             | Formulaires de connexion et d'inscription      |
+
+```ts
+import { Button } from "@repo/ui/components/button";
+import { useAppForm } from "@repo/ui/form";
+```
+
+## Limites entre paquets
+
+- `packages/ui` ne connaît ni le routeur, ni Better Auth, ni la base. Les liens et les actions lui arrivent en props.
+- `packages/contracts` est aussi lu par le mobile, donc il ne contient aucun code propre au navigateur ou à Node.
+
+## Protéger les données
+
+- Une fonction serveur qui touche aux données passe par `authMiddleware`. Le `beforeLoad` de `(main)` protège la page, pas les données.
+- Une route `/api/v1` qui touche aux données passe par `createUserEndpoint`. Cette API utilise un jeton, jamais le cookie.
+- L'utilisateur vient de la session, jamais d'un paramètre.
+- Une erreur destinée à l'utilisateur est une `DomainError`. Les autres restent dans les journaux du serveur.

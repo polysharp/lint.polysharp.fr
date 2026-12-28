@@ -40,7 +40,7 @@ src/
 - Les dossiers `components`, `functions` et `hooks` ont chacun un `index.ts` qui réexporte tout.
 - Les fonctions pures d'une fonctionnalité vont dans `utils.ts`.
 - Ce qui sert à plusieurs fonctionnalités va dans `features/common`, ou dans les dossiers à la racine de `src`.
-- `components/ui` est réservé à shadcn.
+- `components/ui` est réservé à shadcn. Dans un monorepo, ces composants vont dans `packages/ui`.
 - L'application mobile suit la même organisation que le web.
 
 ## Nommer les fichiers
@@ -56,14 +56,19 @@ Seule exception, `.server.ts` pour le code réservé au serveur. TanStack Start 
 
 ## Monorepo
 
-Quand le web et le mobile partagent du code, le projet devient un monorepo Turborepo.
+Quand le web et le mobile partagent du code, le projet devient un monorepo Turborepo. Un projet créé avec le [starter](/front/starter) en est déjà un.
 
 | Paquet               | Contenu                           |
 | -------------------- | --------------------------------- |
 | `apps/web`           | Application TanStack Start et API |
 | `apps/mobile`        | Application Expo                  |
+| `packages/ui`        | Composants d'interface du web     |
 | `packages/contracts` | Schémas Zod et types partagés     |
 | `packages/core`      | Règles métier                     |
 | `packages/db`        | Schéma et migrations Drizzle      |
 
-Le `schemas.ts` d'une fonctionnalité ne contient alors que ce qui est propre à l'application.
+- Les paquets s'appellent `@repo/…` dans tous les projets.
+- Les composants shadcn sont dans `packages/ui/src/components`, et le dossier `components/ui` n'existe plus.
+- `packages/ui` ne contient aucune logique métier.
+- `packages/core` s'ajoute quand le projet a des règles métier.
+- Le `schemas.ts` d'une fonctionnalité ne contient que ce qui est propre à l'application.
